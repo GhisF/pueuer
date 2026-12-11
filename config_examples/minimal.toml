@@ -1,0 +1,19 @@
+# Minimal pueuer configuration.
+#
+# Only the keys that have no sensible default are required:
+# host and cert_path must be provided (here or via environment/commandline),
+# and one secret source is required.
+#
+# Usage:
+#   pueuer --config examples/minimal.toml status
+
+host = "compute.example.org"
+cert_path = "/home/user/.config/pueue/certs/daemon.cert"
+
+# The port defaults to 6924 (pueue's own default), so it can be omitted.
+# port = 6924
+
+# Prefer a secret file over an inline secret: the file can be chmod 600'd,
+# while commandlines and config values are readable by other processes/users
+# depending on your setup.
+secret_file = "/home/user/.config/pueue/shared_secret"

@@ -1,0 +1,26 @@
+# Full pueuer configuration: every supported key.
+#
+# All of these can individually be overridden by environment variables
+# (PUEUER_HOST, PUEUER_PORT, PUEUER_CERT_PATH, PUEUER_SECRET,
+# PUEUER_SECRET_FILE) or commandline arguments (-H, --port, --cert_path,
+# -s, --secret_file); those take precedence over this file.
+#
+# Usage:
+#   pueuer --config examples/full.yaml status
+
+# The ip or url of the remote pueued server. Required.
+host: compute.example.org
+
+# The port the daemon listens on. Defaults to 6924.
+port: 6924
+
+# Path to the daemon's certificate (copied from the server's state
+# directory, e.g. ~/.local/share/pueue/certs/daemon.cert). Required.
+cert_path: /home/user/.config/pueue/certs/daemon.cert
+
+# The daemon's shared secret, either inline ...
+# secret: change-me-to-your-daemon-secret
+
+# ... or via a file (recommended; keep it chmod 600).
+# 'secret' and 'secret_file' are mutually exclusive: using both is an error.
+secret_file: /home/user/.config/pueue/shared_secret
