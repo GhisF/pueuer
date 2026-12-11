@@ -1,0 +1,23 @@
+[package]
+name = "pueuer"
+version = "0.1.0"
+description = "A remote client for the pueue daemon with connection options on the commandline."
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/nukesor/pueue"
+
+[[bin]]
+name = "pueuer"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6", features = ["derive", "help", "wrap_help"] }
+color-eyre = "0.6"
+crossterm = { version = "0.29", default-features = false }
+pueue = { git = "https://github.com/Nukesor/pueue" }
+pueue-lib = { git = "https://github.com/Nukesor/pueue" }
+serde = { version = "1", features = ["derive"] }
+serde-saphyr = "1.1"
+tokio = { version = "1", features = ["macros", "rt"] }
+toml = "1.2"
